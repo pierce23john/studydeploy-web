@@ -19,14 +19,20 @@ export class AppConfigService {
   }
 
   async load(): Promise<void> {
+    const configPaths = ['/assets/config.json', '/config.json'];
+
     try {
-      const response = await fetch('/assets/config.json', { cache: 'no-store' });
-      if (!response.ok) {
-        this._config = {};
+      for (const path of configPaths) {
+        const response = await fetch(path, { cache: 'no-store' });
+        if (!response.ok) {
+          continue;
+        }
+
+        this._config = await response.json() as RuntimeAppConfig;
         return;
       }
 
-      this._config = await response.json() as RuntimeAppConfig;
+      this._config = {};
     } catch {
       this._config = {};
     }
