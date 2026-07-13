@@ -11,9 +11,9 @@ It loads forecast data from the ASP.NET Core API at `/weatherforecast`.
 
 ## Local run
 
-Update `window.__env.API_BASE_URL` in `src/assets/env.template.js` for local runs.
+Set `API_BASE_URL` in your build environment so the Angular app can read `process.env.API_BASE_URL`.
 
-For container deployments (including ACA), set container environment variable `API_BASE_URL`. The nginx entrypoint writes that value into `assets/env.template.js` when the container starts.
+If `API_BASE_URL` is not provided, the app falls back to `http://localhost:5070`.
 
 ```bash
 npm install

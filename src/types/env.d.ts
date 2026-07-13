@@ -1,5 +1,5 @@
-interface Window {
-  __env?: {
+declare const process: {
+  env: {
     API_BASE_URL?: string;
   };
-}
+};
