@@ -1,0 +1,51 @@
+<main class="shell">
+  <section class="hero card">
+    <div class="eyebrow">Angular frontend</div>
+    <h1>WeatherForecast dashboard</h1>
+    <p class="lede">
+      This frontend calls the ASP.NET Core WeatherForecast API so you can deploy
+      two simple services side by side in ACA or AKS.
+    </p>
+
+    <div class="actions">
+      <button type="button" (click)="loadForecasts()" [disabled]="loading">
+        {{ loading ? 'Loading...' : 'Refresh forecasts' }}
+      </button>
+      <span class="api">API: {{ apiBaseUrl }}</span>
+    </div>
+
+    @if (errorMessage) {
+      <div class="alert error">{{ errorMessage }}</div>
+    }
+  </section>
+
+  <section class="card forecast-card">
+    <div class="section-title">
+      <h2>5 day forecast</h2>
+      <p>Simple starter-style output for learning deployment patterns.</p>
+    </div>
+
+    @if (loading) {
+      <div class="state">Loading forecast data...</div>
+    } @else if (forecasts.length === 0) {
+      <div class="state">No forecast data returned.</div>
+    } @else {
+      <div class="forecast-grid">
+        @for (forecast of forecasts; track forecast.date) {
+          <article class="forecast-item">
+            <div class="date">{{ forecast.date | date:'EEE, MMM d' }}</div>
+            <div class="summary">{{ forecast.summary }}</div>
+            <div class="temps">
+              <strong>{{ forecast.temperatureC }}&deg;C</strong>
+              <span>{{ forecast.temperatureF }}&deg;F</span>
+            </div>
+          </article>
+        }
+      </div>
+    }
+  </section>
+</main>
+          target="_blank"
+
+          rel="noopener"
+
