@@ -11,12 +11,18 @@ It loads forecast data from the ASP.NET Core API at `/weatherforecast`.
 
 ## Local run
 
-The app resolves API base URL in this order:
+The app resolves runtime config from `src/assets/config.json`.
 
-1. Runtime value from `window.__env.API_BASE_URL` in `src/assets/env.js`
-2. Angular environment files in `src/environments/`
+At app startup, `APP_INITIALIZER` loads `/assets/config.json` before Angular bootstraps. The API base URL comes from `config.apiUrl` (with Angular environment fallback if missing).
 
-If not set, it falls back to `http://localhost:5070`.
+For local development, `src/assets/config.json` defaults to:
+
+```json
+{
+	"apiUrl": "http://localhost:5070",
+	"appName": "StudyDeployWeb"
+}
+```
 
 ```bash
 npm install
@@ -30,6 +36,13 @@ docker build -t ghcr.io/<owner>/studydeploy-web:latest .
 ```
 
 For Azure Container Apps, set `API_BASE_URL` in the container app environment variables. The container startup script writes that value to `assets/env.js`, so the Angular app can read it at runtime.
+
+Runtime config generation in container startup uses:
+
+- Template: `src/assets/config.template.json`
+- Entrypoint: `entrypoint.sh`
+
+The container sets defaults and generates `/usr/share/nginx/html/assets/config.json` using `envsubst` from `API_URL` (or `API_BASE_URL` for compatibility) and `APP_NAME`.
 
 ## GitHub repository prep
 

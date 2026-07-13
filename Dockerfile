@@ -8,8 +8,10 @@ COPY . .
 RUN npm run build
 
 FROM nginx:1.27-alpine
+RUN apk add --no-cache gettext
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /app/dist/study-deploy-web/browser /usr/share/nginx/html
-COPY docker-entrypoint.d/40-env-config.sh /docker-entrypoint.d/40-env-config.sh
-RUN chmod +x /docker-entrypoint.d/40-env-config.sh
+COPY entrypoint.sh /entrypoint.sh
+RUN chmod +x /entrypoint.sh
+ENTRYPOINT ["/entrypoint.sh"]
 EXPOSE 80

@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { CommonModule, DatePipe } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { finalize } from 'rxjs';
-import { environment } from '../environments/environment';
+import { AppConfigService } from './app-config.service';
 
 interface WeatherForecast {
   date: string;
@@ -18,15 +18,18 @@ interface WeatherForecast {
   styleUrl: './app.component.css'
 })
 export class AppComponent {
-  private readonly runtimeEnv = (window as Window & { __env?: { API_BASE_URL?: string } }).__env;
-  readonly apiBaseUrl = this.runtimeEnv?.API_BASE_URL ?? environment.apiBaseUrl;
+  readonly apiBaseUrl: string;
   readonly title = 'StudyDeployWeb';
 
   loading = false;
   errorMessage = '';
   forecasts: WeatherForecast[] = [];
 
-  constructor(private readonly http: HttpClient) {
+  constructor(
+    private readonly http: HttpClient,
+    private readonly appConfigService: AppConfigService
+  ) {
+    this.apiBaseUrl = this.appConfigService.apiUrl;
     this.loadForecasts();
   }
 
