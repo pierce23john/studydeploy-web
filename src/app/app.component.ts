@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { CommonModule, DatePipe } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { finalize } from 'rxjs';
+import { environment } from '../environments/environment';
 
 interface WeatherForecast {
   date: string;
@@ -17,7 +18,8 @@ interface WeatherForecast {
   styleUrl: './app.component.css'
 })
 export class AppComponent {
-  readonly apiBaseUrl = (typeof process !== 'undefined' ? process.env.API_BASE_URL : undefined) ?? 'http://localhost:5070';
+  private readonly runtimeEnv = (window as Window & { __env?: { API_BASE_URL?: string } }).__env;
+  readonly apiBaseUrl = this.runtimeEnv?.API_BASE_URL ?? environment.apiBaseUrl;
   readonly title = 'StudyDeployWeb';
 
   loading = false;

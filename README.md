@@ -11,9 +11,12 @@ It loads forecast data from the ASP.NET Core API at `/weatherforecast`.
 
 ## Local run
 
-Set `API_BASE_URL` in your build environment so the Angular app can read `process.env.API_BASE_URL`.
+The app resolves API base URL in this order:
 
-If `API_BASE_URL` is not provided, the app falls back to `http://localhost:5070`.
+1. Runtime value from `window.__env.API_BASE_URL` in `src/assets/env.js`
+2. Angular environment files in `src/environments/`
+
+If not set, it falls back to `http://localhost:5070`.
 
 ```bash
 npm install
@@ -25,6 +28,8 @@ npm start
 ```bash
 docker build -t ghcr.io/<owner>/studydeploy-web:latest .
 ```
+
+For Azure Container Apps, set `API_BASE_URL` in the container app environment variables. The container startup script writes that value to `assets/env.js`, so the Angular app can read it at runtime.
 
 ## GitHub repository prep
 
