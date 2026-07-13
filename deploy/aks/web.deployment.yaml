@@ -17,6 +17,9 @@ spec:
         - name: studydeploy-web
           image: ghcr.io/pierce23john/studydeploy-web:latest
           imagePullPolicy: Always
+          env:
+            - name: API_BASE_URL
+              value: https://studydeploy-api.redbeach-f65a7d95.southeastasia.azurecontainerapps.io/
           ports:
             - containerPort: 80
           resources:

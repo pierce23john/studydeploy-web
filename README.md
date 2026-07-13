@@ -11,7 +11,9 @@ It loads forecast data from the ASP.NET Core API at `/weatherforecast`.
 
 ## Local run
 
-Update `window.__env.apiBaseUrl` in `src/assets/env.template.js` or serve your own runtime env file before starting the app.
+Update `window.__env.API_BASE_URL` in `src/assets/env.template.js` for local runs.
+
+For container deployments (including ACA), set container environment variable `API_BASE_URL`. The nginx entrypoint writes that value into `assets/env.template.js` when the container starts.
 
 ```bash
 npm install

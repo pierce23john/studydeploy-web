@@ -17,7 +17,7 @@ interface WeatherForecast {
   styleUrl: './app.component.css'
 })
 export class AppComponent {
-  readonly apiBaseUrl = (window as typeof window & { __env?: { apiBaseUrl?: string } }).__env?.apiBaseUrl ?? 'http://localhost:5070';
+  readonly apiBaseUrl = (window as typeof window & { __env?: { API_BASE_URL?: string } }).__env?.API_BASE_URL ?? 'http://localhost:5070';
   readonly title = 'StudyDeployWeb';
 
   loading = false;

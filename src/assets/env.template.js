@@ -1,3 +1,3 @@
 window.__env = {
-  apiBaseUrl: 'http://localhost:5070'
+  API_BASE_URL: 'http://localhost:5070'
 };

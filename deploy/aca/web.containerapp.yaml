@@ -13,8 +13,8 @@ properties:
       - name: studydeploy-web
         image: ghcr.io/pierce23john/studydeploy-web:latest
         env:
-          - name: ASPNETCORE_ENVIRONMENT
-            value: Development
+          - name: API_BASE_URL
+            value: https://studydeploy-api.redbeach-f65a7d95.southeastasia.azurecontainerapps.io/
         resources:
           cpu: 0.5
           memory: 1Gi

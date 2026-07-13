@@ -1,5 +1,5 @@
 interface Window {
   __env?: {
-    apiBaseUrl?: string;
+    API_BASE_URL?: string;
   };
 }
